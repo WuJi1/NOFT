@@ -59,4 +59,4 @@ We thank the authors of [Prism](https://github.com/LAMDA-CL/Prism) and [BOFT](ht
 
 ## Contact
 
-For questions about NOFT, please contact [wuji98@stu.xjtu.edu.cn](mailto:wuji98@stu.xjtu.edu.cn).
+If you encounter any issues or have questions about using the code, feel free to contact me [wuji98@stu.xjtu.edu.cn](mailto:wuji98@stu.xjtu.edu.cn).
