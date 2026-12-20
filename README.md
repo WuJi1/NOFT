@@ -2,7 +2,7 @@
 
 Official PyTorch implementation of [**Null-Space Orthogonal Fine-Tuning for Multimodal Continual Instruction Tuning**](https://openreview.net/forum?id=5VKK6p9F7b) (ICLR 2027).
 
-NOFT helps vision-language models learn new tasks while preserving the features they rely on for earlier ones.
+We propose **Null-space Orthogonal Fine-Tuning (NOFT)**, which parameterizes task-specific transformations to jointly satisfy the null-space and orthogonality constraints, thereby improving stability during continual adaptation. To enhance plasticity under OFT’s fixed block-diagonal structure, NOFT further introduces **plasticity-aware permutation**, which rearranges the positions of trainable blocks to capture more gradient information from the current task without increasing the parameter budget.
 
 <a href="README_imgs/iclr_overview.pdf"><img src="README_imgs/overview.png" width="100%" alt="NOFT adapts the language model’s feed-forward layers through a null-space-constrained transformation (a) and a plasticity-aware permutation (b)."></a>
 
