@@ -1,0 +1,1 @@
+"""NOFT training defaults."""

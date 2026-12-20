@@ -1,0 +1,4 @@
+# Optional for LLaVA only. Install after torch.txt and llava.txt.
+# See docs/installation.md for build dependencies and the import check.
+# python -m pip install --no-build-isolation -r requirements/flash-attn.txt
+flash-attn==2.8.3

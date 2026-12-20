@@ -1,0 +1,7 @@
+# Qwen3-VL 8B Instruct. Install requirements/torch.txt in a separate Python 3.10 environment.
+# The default Qwen3-VL training path does not require flash-attn.
+-r common.txt
+# Original training version. See docs/installation.md for the 4.57.1 fallback.
+transformers==4.57.0
+tokenizers==0.22.2
+accelerate==1.7.0

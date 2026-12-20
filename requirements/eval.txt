@@ -1,0 +1,5 @@
+# Add to either backbone environment for inference and UCIT / TriGap evaluation.
+shortuuid==1.0.13
+# Vizcap and Flickr30k also need Java 8 on PATH (docs/installation.md).
+pycocotools==2.0.11
+pycocoevalcap==1.2

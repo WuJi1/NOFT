@@ -1,0 +1,16 @@
+# Python 3.10. Install the CUDA 12.8 wheels from requirements/torch.txt first.
+torch==2.8.0
+torchvision==0.23.0
+deepspeed==0.18.3
+ninja==1.13.0
+# Keep DeepSpeed's dependencies aligned with Prism's requirements/base.txt.
+einops==0.6.1
+pydantic==2.12.5
+pydantic-core==2.41.5
+
+huggingface-hub==0.36.2
+safetensors==0.7.0
+numpy==2.2.6
+pillow==12.1.1
+requests==2.33.1
+tqdm==4.67.3

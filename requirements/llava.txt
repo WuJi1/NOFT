@@ -1,0 +1,9 @@
+# LLaVA v1.5 7B. Use Python 3.10 and install requirements/torch.txt first.
+# Optional FlashAttention 2.8.3 is installed separately from flash-attn.txt.
+-r common.txt
+transformers==4.31.0
+tokenizers==0.13.3
+accelerate==0.21.0
+# LLaVA checkpoints with tokenizer.model need both for fast tokenization.
+sentencepiece==0.1.99
+protobuf==7.35.1

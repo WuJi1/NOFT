@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noft-mcit"
+version = "0.1.0"
+description = "NOFT training and evaluation for multimodal continual instruction tuning"
+readme = "README.md"
+license-files = ["LICENSE", "licenses/*.txt"]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.1,<9"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/common.txt"]}
+
+[tool.setuptools]
+py-modules = ["run"]
+
+[tool.setuptools.packages.find]
+include = ["PEFT*", "backbone*", "config*", "core*", "method*", "utils*"]
+exclude = ["PEFT.tests*"]
+
+[tool.setuptools.package-data]
+config = ["deepspeed/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "PEFT/tests"]
