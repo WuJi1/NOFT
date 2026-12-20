@@ -14,7 +14,7 @@ We propose **Null-space Orthogonal Fine-Tuning (NOFT)**, which parameterizes tas
 
 ## Requirements
 
-Both backbones use **Python 3.10** and [PyTorch 2.8.0 with CUDA 12.8](requirements/torch.txt), following [Prism’s training setup](https://github.com/LAMDA-CL/Prism/tree/main/requirements). See the [installation guide](docs/installation.md) for setup commands.
+Both backbones use **Python 3.10** and PyTorch 2.8.0 with CUDA 12.8, following [Prism’s training setup](https://github.com/LAMDA-CL/Prism/tree/main/requirements). See the [installation guide](docs/installation.md) for setup commands.
 
 | Model weights | Requirements |
 | --- | --- |
