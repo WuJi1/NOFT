@@ -18,14 +18,14 @@ Both backbones use **Python 3.10** and PyTorch 2.8.0 with CUDA 12.8, following [
 
 | Model weights | Requirements |
 | --- | --- |
-| [LLaVA-v1.5-7B](https://huggingface.co/liuhaotian/llava-v1.5-7b), including [mm_projector.bin](https://huggingface.co/liuhaotian/llava-v1.5-7b/blob/main/mm_projector.bin) | [requirements/llava.txt](requirements/llava.txt) · [FlashAttention 2.8.3](docs/installation.md#optional-flashattention-for-llava) (optional) |
+| [LLaVA-v1.5-7B](https://huggingface.co/liuhaotian/llava-v1.5-7b), including [CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14-336) | [requirements/llava.txt](requirements/llava.txt) · [FlashAttention 2.8.3](docs/installation.md#optional-flashattention-for-llava) (optional) |
 | [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [requirements/qwen3vl.txt](requirements/qwen3vl.txt) |
 
 > **Please note** that Qwen3-VL uses newer versions of `transformers`, `tokenizers`, and `accelerate` than LLaVA. We recommend separate environments.
 
 ## Quick Start
 
-1. Download your backbone and [CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14-336) to `models/`.
+1. Download the required model weights to `models/`.
 2. Download the [UCIT instructions](https://huggingface.co/datasets/HaiyangGuo/UCIT) and [images](https://github.com/Ghy0501/HiDe-LLaVA#ucit-benchmark) or follow the [TriGap download guide](https://huggingface.co/datasets/JuntaoTang/TriGap). Place the files under `datasets/` as shown in the [data guide](docs/data.md).
 3. Activate the environment for your backbone and install the [evaluation dependencies](docs/installation.md#evaluation-dependencies).
 
