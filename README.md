@@ -26,7 +26,7 @@ Both backbones use **Python 3.10** and PyTorch 2.8.0 with CUDA 12.8, following [
 ## Quick Start
 
 1. Download the required model weights to `models/`.
-2. Download the [UCIT instructions](https://huggingface.co/datasets/HaiyangGuo/UCIT) and [images](https://github.com/Ghy0501/HiDe-LLaVA#ucit-benchmark) or follow the [TriGap download guide](https://huggingface.co/datasets/JuntaoTang/TriGap). Place the files under `datasets/` as shown in the [data guide](docs/data.md).
+2. Download the [UCIT instructions](https://huggingface.co/datasets/HaiyangGuo/UCIT) and [images](https://github.com/Ghy0501/HiDe-LLaVA#ucit-benchmark) or the [TriGap dataset](https://huggingface.co/datasets/JuntaoTang/TriGap). Place the files under `datasets/` as shown in the [data guide](docs/data.md).
 3. Activate the environment for your backbone and install the [evaluation dependencies](docs/installation.md#evaluation-dependencies).
 
 For example, run these commands from the repository root to train LLaVA on **UCIT Task 0 (ImageNet-R)** and evaluate the saved checkpoint.
