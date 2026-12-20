@@ -5,20 +5,20 @@ Use the backbone’s [environment](installation.md#evaluation-dependencies) and
 after `infer` select test sets. `--checkpoint-task` selects the training
 checkpoint and defaults to the largest requested task ID.
 
-## AIP and AFP
+## Evaluation metrics
 
 The [four shell scripts](../scripts/) train and evaluate the final checkpoint
-on GPUs `0,1,2,3` by default. To include AIP, uncomment the three lines
-from `for` through `done` at the end of the script.
+on GPUs `0,1,2,3` by default. To evaluate Average Immediate Performance,
+uncomment the three lines from `for` through `done` at the end of the script.
 
 | Metric | Commands | Scores to average |
 | --- | --- | --- |
-| Average Final Performance (AFP) | Pass all task IDs to one `infer` command. All tasks use the final checkpoint. | `last/Result.text` |
-| Average Immediate Performance (AIP) | Run `infer` once per task with a single ID. Each task uses its own checkpoint. | `diagonal/Result.text` |
+| Average Final Performance | Pass all task IDs to one `infer` command. All tasks use the final checkpoint. | `last/Result.text` |
+| Average Immediate Performance | Run `infer` once per task with a single ID. Each task uses its own checkpoint. | `diagonal/Result.text` |
 
 For each metric, average the six UCIT or ten TriGap task scores with equal
-weight. When you enable AIP, both blocks evaluate the final task and save
-their results in separate directories.
+weight. With the optional loop enabled, the script evaluates the final task
+twice and saves the results in separate directories.
 
 ## Evaluate a checkpoint
 

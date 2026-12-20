@@ -42,7 +42,7 @@ The optional training argument `--seed` defaults to `42`.
 
 ### Shell scripts
 
-For a full experiment, run one of the [shell scripts](scripts/) below. Each script trains all tasks and evaluates the final checkpoint on every test set (AFP).
+For a full experiment, run one of the [shell scripts](scripts/) below. Each script trains on all tasks and evaluates the final checkpoint on every test set. The mean of these scores is [Average Final Performance](docs/evaluation.md#evaluation-metrics).
 
 ```bash
 bash scripts/llava_ucit.sh
@@ -51,7 +51,7 @@ bash scripts/qwen3vl_ucit.sh
 bash scripts/qwen3vl_trigap.sh
 ```
 
-For optional [diagonal evaluation (AIP)](docs/evaluation.md#aip-and-afp), uncomment the loop at the end of the script.
+For [Average Immediate Performance](docs/evaluation.md#evaluation-metrics), uncomment the optional loop at the end of the script to evaluate each task with its own checkpoint.
 
 ## Acknowledgements
 

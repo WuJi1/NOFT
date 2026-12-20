@@ -14,7 +14,8 @@ from config.benchmarks import BENCHMARKS
 def test_train_and_infer(backbone, benchmark, capsys, tmp_path):
     script = Path(run.__file__).parent / "scripts" / f"{backbone}_{benchmark}.sh"
     lines = script.read_text().splitlines()
-    assert "[Optional]" in lines[-4] and "AIP" in lines[-4]
+    assert any("Average Final Performance" in line for line in lines)
+    assert "[Optional] Average Immediate Performance" in lines[-4]
     assert all(line.startswith("# ") for line in lines[-3:])
 
     # Let Bash expand the loop, but only print the Python arguments.
