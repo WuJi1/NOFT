@@ -18,8 +18,8 @@ Both backbones use **Python 3.10** and PyTorch 2.8.0 with CUDA 12.8, following [
 
 | Model weights | Requirements |
 | --- | --- |
-| [LLaVA-v1.5-7B](https://huggingface.co/liuhaotian/llava-v1.5-7b), including [`mm_projector.bin`](https://huggingface.co/liuhaotian/llava-v1.5-7b/blob/main/mm_projector.bin) | [`requirements/llava.txt`](requirements/llava.txt) · [FlashAttention 2.8.3](docs/installation.md#optional-flashattention-for-llava) (optional) |
-| [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [`requirements/qwen3vl.txt`](requirements/qwen3vl.txt) |
+| [LLaVA-v1.5-7B](https://huggingface.co/liuhaotian/llava-v1.5-7b), including [mm_projector.bin](https://huggingface.co/liuhaotian/llava-v1.5-7b/blob/main/mm_projector.bin) | [requirements/llava.txt](requirements/llava.txt) · [FlashAttention 2.8.3](docs/installation.md#optional-flashattention-for-llava) (optional) |
+| [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [requirements/qwen3vl.txt](requirements/qwen3vl.txt) |
 
 > **Please note** that Qwen3-VL uses newer versions of `transformers`, `tokenizers`, and `accelerate` than LLaVA. We recommend separate environments.
 
