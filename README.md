@@ -51,7 +51,7 @@ bash scripts/qwen3vl_ucit.sh
 bash scripts/qwen3vl_trigap.sh
 ```
 
-For [Average Immediate Performance](docs/evaluation.md#evaluation-metrics), uncomment the optional loop at the end of the script to evaluate each task with its own checkpoint.
+For optional evaluation of [Average Immediate Performance](docs/evaluation.md#evaluation-metrics), uncomment the loop at the end of the script.
 
 ## Acknowledgements
 
