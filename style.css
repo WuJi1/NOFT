@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/open-sans.woff2") format("woff2");
+}
+:root {
+  --forest: #195a39;
+  --link: #0966b3;
+  --line: #d7dfdb;
+  font: 16px/1.68 "Open Sans", Arial, sans-serif;
+  color: #232b2a;
+  background: #fff;
+  scroll-padding-top: 24px;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, address, p, figure { margin: 0; }
+a { color: var(--link); text-decoration: none; text-underline-offset: .18em; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.symbols { position: absolute; width: 0; height: 0; }
+.wrap { width: min(92%, 1020px); margin-inline: auto; }
+header, footer {
+  text-align: center;
+  color: white;
+  background: var(--forest);
+}
+header { padding: clamp(34px, 3.5vw, 52px) 4%; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(31px, 3.5vw, 42px);
+  letter-spacing: -.022em;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+h1 span, .authors span, .roles span { white-space: nowrap; }
+address { margin: 18px auto 0; max-width: 1060px; font-style: normal; }
+.authors { font-size: 20px; line-height: 1.65; }
+.authors span + span { margin-left: .32em; }
+.affiliations { margin-top: 10px; font-size: 16px; color: #effaf4; text-wrap: balance; }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 10px; font-size: 14px; color: #dceee4; }
+header a, footer a { color: inherit; }
+sup { font-size: .67em; line-height: 0; margin-inline: 1px; }
+nav, footer { display: flex; align-items: center; justify-content: center; }
+nav { gap: clamp(32px, 4vw, 64px); margin: 28px 0; }
+nav a, .out { display: inline-flex; align-items: center; gap: .55em; }
+nav a { font-weight: 550; padding: 8px 0; font-size: 17px; }
+nav svg { width: 1.34em; height: 1.34em; }
+h2 {
+  font-weight: 550;
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-align: center;
+  margin-bottom: 14px;
+}
+#overview .row { padding: 24px 30px 26px; border: 1px solid var(--line); border-radius: 5px; }
+strong { font-weight: 650; }
+figure { margin: 36px auto 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin: 12px auto 0; font-size: 14px; text-align: center; color: #465451; }
+.out { gap: 4px; margin-left: 8px; }
+.out svg { width: .88em; height: .88em; }
+#start { margin: 40px 0 52px; border-top: 1px solid var(--line); padding-top: 34px; }
+h3 { margin: 22px 0 9px; font-size: 17px; font-weight: 600; }
+.scripts div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 16px;
+  min-height: 52px;
+  background: #f4f7f6;
+}
+h3 + div { border-radius: 5px 5px 0 0; }
+.scripts div + div { border-top: 1px solid var(--line); border-radius: 0 0 5px 5px; }
+.scripts span { width: 72px; color: #41534a; font-size: 14px; }
+code { font: 15px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+button {
+  margin-left: auto;
+  background: #fff;
+  color: var(--forest);
+  border: 1px solid #bccbc3;
+  cursor: pointer;
+  font: 550 13px "Open Sans", Arial, sans-serif;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+button:hover { border-color: var(--forest); }
+.note { margin-top: 22px; color: #44524b; font-size: 15px; }
+footer { gap: 28px; flex-wrap: wrap; padding: 22px 12px; font-size: 14px; }
+@media (max-width: 760px) {
+  .wrap { width: 90%; }
+  h1 { max-width: 590px; margin: auto; font-size: clamp(24px, 6.4vw, 33px); }
+  .desktop { display: none; }
+  address { margin-top: 17px; }
+  .authors { font-size: 17px; }
+  .affiliations { font-size: 14px; }
+  .affiliations p + p { margin-top: 6px; }
+  .roles { font-size: 13px; }
+  nav { margin: 18px 0; gap: 22px; }
+  nav a { font-size: 15px; }
+  h2 { font-size: 24px; }
+  #overview .row { padding: 18px; }
+  figure { margin-top: 24px; }
+  figcaption { font-size: 13px; }
+  .scripts div { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+  .scripts code { order: 1; width: 100%; font-size: 14px; overflow-wrap: anywhere; }
+  .scripts span { font-weight: 650; }
+  footer { gap: 18px; font-size: 13px; }
+}
+@media (max-width: 490px) {
+  .authors { font-size: clamp(14px, 4.05vw, 17px); }
+  .authors span + span { margin-left: 0; }
+  .affiliations { font-size: 13px; line-height: 1.55; }
+  .roles { font-size: 12px; gap: 0 14px; }
+  nav { gap: 0; justify-content: space-evenly; margin: 14px 0; }
+  nav a { font-size: 14px; flex-direction: column; gap: 4px; }
+  nav svg { width: 22px; height: 22px; }
+  #overview .row { padding: 0; border: 0; }
+  #overview, #start { padding-top: 23px; border-top: 1px solid var(--line); }
+}
