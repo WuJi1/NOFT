@@ -83,7 +83,6 @@
     <nav aria-label="Project resources">
       <a href="https://openreview.net/forum?id=5VKK6p9F7b"><svg aria-hidden="true"><use href="#file"/></svg>Paper</a>
       <a href="https://github.com/WuJi1/NOFT"><svg aria-hidden="true"><use href="#code"/></svg>Source Code</a>
-      <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Quick Start</a>
     </nav>
 
     <section id="overview">
@@ -101,51 +100,11 @@
         </figcaption>
       </figure>
     </section>
-
-    <section class="row" id="start">
-      <h2>Quick Start</h2>
-      <div>
-        <p>Follow the <a href="https://github.com/WuJi1/NOFT/blob/main/docs/installation.md">installation guide</a> for your model and <a href="https://github.com/WuJi1/NOFT/blob/main/docs/data.md">prepare the dataset</a>. From the repository root, run one of the following commands to train on all tasks and evaluate the final checkpoint.</p>
-        <div class="scripts">
-          <h3>LLaVA-v1.5-7B</h3>
-          <div><span>UCIT</span><code>bash scripts/llava_ucit.sh</code></div>
-          <div><span>TriGap</span><code>bash scripts/llava_trigap.sh</code></div>
-          <h3>Qwen3-VL-8B-Instruct</h3>
-          <div><span>UCIT</span><code>bash scripts/qwen3vl_ucit.sh</code></div>
-          <div><span>TriGap</span><code>bash scripts/qwen3vl_trigap.sh</code></div>
-        </div>
-        <p class="note">The default setup uses four 48 GB GPUs. See the <a href="https://github.com/WuJi1/NOFT/blob/main/docs/evaluation.md">evaluation guide</a> for Average Final Performance and Average Immediate Performance.</p>
-      </div>
-    </section>
   </main>
   <footer>
     <a href="https://github.com/WuJi1/NOFT">NOFT on GitHub</a>
     <a href="mailto:wuji98@stu.xjtu.edu.cn">Contact</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script>
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      document.querySelectorAll('.scripts code').forEach(code => {
-        const button = document.createElement('button');
-        button.textContent = 'Copy';
-        button.setAttribute('aria-label', 'Copy ' + code.textContent);
-        button.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(code.textContent);
-            button.textContent = 'Copied';
-          } catch {
-            const range = document.createRange();
-            range.selectNodeContents(code);
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
-            button.textContent = 'Selected';
-          }
-          setTimeout(() => { button.textContent = 'Copy'; }, 2000);
-        });
-        code.after(button);
-      });
-    }
-  </script>
 </body>
 </html>
