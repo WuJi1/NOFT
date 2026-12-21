@@ -34,7 +34,7 @@ h1 {
   line-height: 1.26;
   text-wrap: balance;
 }
-h1 span, .authors span, .roles span { white-space: nowrap; }
+h1 span, address span { white-space: nowrap; }
 address { margin: 18px auto 0; max-width: 1060px; font-style: normal; }
 .authors { font-size: 20px; line-height: 1.65; }
 .authors span + span { margin-left: .32em; }
