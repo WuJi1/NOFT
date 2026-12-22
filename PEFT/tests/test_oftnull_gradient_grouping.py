@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+import pytest
 import torch
 
 from PEFT.tuners.custom.oftnull import Linear as OFTNullLinear
@@ -138,9 +139,9 @@ def test_installed_order_matches_explicit_uq_rotation():
 
 
 class _ProbeModel(torch.nn.Module):
-    def __init__(self):
+    def __init__(self, null_dim=6):
         super().__init__()
-        basis = torch.eye(8)[:, :6]
+        basis = torch.eye(8)[:, :null_dim]
         self.proj = OFTNullLinear(
             torch.nn.Linear(8, 4, bias=False),
             "default",
@@ -173,6 +174,44 @@ class _ProbeTrainer:
         self.compute_loss_calls += 1
         prediction = model(batch["inputs"])
         return 0.5 * (prediction - batch["targets"]).square().mean()
+
+
+@pytest.mark.parametrize(
+    "last_edge, accept",
+    [(0.0, False), (0.125, True), (0.5, True), (None, False)],
+    ids=["worse", "tie", "better", "zero-gradient"],
+)
+def test_probe_only_installs_a_non_degrading_order(last_edge, accept, capsys):
+    model = _ProbeModel(null_dim=4)
+    initial = torch.tensor([1, 3, 0, 2])
+    model.proj.set_oftnull_permutation_order("default", initial)
+    with torch.no_grad():
+        model.proj.get_base_layer().weight.copy_(torch.eye(4, 8))
+
+    # Identity inputs and weights make the skew gradient proportional to
+    # edges - edges.T. The initial pairs score 65/64 and the greedy pairs
+    # (0, 1), (2, 3) score 1 + last_edge**2 after normalization.
+    edges = torch.zeros(4, 4)
+    if last_edge is not None:
+        edges[0, 1], edges[2, 3] = 1.0, last_edge
+        edges[1, 3], edges[0, 2] = 0.875, 0.5
+    trainer = _ProbeTrainer(model, [{"inputs": torch.eye(4, 8), "targets": -edges}])
+    integration = OftnullIntegration(SimpleNamespace(
+        oftnull_gradient_grouping_restarts=1,
+        oftnull_gradient_grouping_max_swaps=0,
+        oftnull_gradient_grouping_device="cpu",
+    ))
+    integration.prepare_before_training(model, context=None, trainer=trainer)
+
+    expected = torch.arange(4) if accept else initial
+    assert torch.equal(model.proj.oft_null_permutation_inverse["default"], expected)
+    assert torch.equal(model.proj.oft_null_permutation["default"], expected.argsort())
+    log = capsys.readouterr().out
+    assert f"layers=1 guided={int(accept)}" in log
+    assert ("selection=gradient_restart_0" if accept else "selection=initial_fallback") in log
+    if not accept:
+        retained = 0.0 if last_edge is None else 65 / 129
+        assert f"retained={retained:.2%} initial={retained:.2%}" in log
 
 
 def test_task_zero_matches_explicit_identity_and_accumulates_two_probe_batches():
@@ -231,7 +270,6 @@ def test_full_history_still_uses_gradient_grouping():
 
 
 def test_unresolved_history_is_still_rejected():
-    import pytest
     from PEFT.tuners.custom.oftnull import OFTNullConfig, OFTNullModel
 
     cfg = OFTNullConfig(r=2, target_modules=["proj"], task_index=1)

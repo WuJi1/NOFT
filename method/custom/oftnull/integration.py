@@ -830,7 +830,7 @@ class OftnullIntegration(CLIntegration):
                     device=grouping_device,
                     scan_chunk_size=scan_chunk_size,
                 )
-            if total_score > 0.0:
+            if total_score > 0.0 and result.score + 1e-12 >= current_score:
                 setter = getattr(spec["module"], "set_oftnull_permutation_order", None)
                 if not callable(setter):
                     raise RuntimeError(
@@ -840,9 +840,9 @@ class OftnullIntegration(CLIntegration):
                 final_retention = result.retention
                 selection = f"gradient_restart_{result.restart}"
             else:
-                # A zero gradient contains no grouping signal.
+                # Keep the current order for a zero gradient or a worse partition.
                 final_retention = current_retention
-                selection = "zero_gradient"
+                selection = "initial_fallback"
             summaries.append(
                 f"{spec['name']}:m={spec['dimension']} b={spec['block_size']} "
                 f"retained={final_retention:.2%} initial={current_retention:.2%} "
@@ -862,8 +862,8 @@ class OftnullIntegration(CLIntegration):
         self._sync_oftnull_permutations(model)
         summaries = self._gather_gradient_grouping_summaries(summaries, world_size)
         guided = sum("selection=gradient_" in line for line in summaries)
-        if not guided:
-            raise RuntimeError("No nonzero gradient signal in any NOFT projection.")
+        if not guided and self._is_rank0():
+            logging.warning("NOFT kept the initial permutation for every projection.")
         grouping_seconds = time.perf_counter() - grouping_started
         gc.collect()
         if torch.cuda.is_available():
