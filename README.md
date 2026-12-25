@@ -1,4 +1,4 @@
-# NOFT
+# Null-Space Orthogonal Fine-Tuning for Multimodal Continual Instruction Tuning
 
 Official PyTorch implementation of [**Null-Space Orthogonal Fine-Tuning for Multimodal Continual Instruction Tuning**](https://openreview.net/forum?id=5VKK6p9F7b) (ICLR 2027).
 
