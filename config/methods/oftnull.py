@@ -37,6 +37,24 @@ TRAIN_BATCH_SIZES = {
     "trigap": dict.fromkeys(range(BENCHMARK_TASK_NUM["trigap"]), 8),
 }
 
+# Only LLaVA uses a larger per-GPU batch on the first task.
+TRAIN_BATCH_SIZES_BY_BACKBONE = {
+    "llava": {
+        "ucit": {**TRAIN_BATCH_SIZES["ucit"], 0: 8},
+        "trigap": {**TRAIN_BATCH_SIZES["trigap"], 0: 12},
+    },
+    "qwen3vl": TRAIN_BATCH_SIZES,
+}
+
+
+def _covariance_batches(train_batches):
+    """Use twice the reference batch, independent of CLI overrides and OOM retries."""
+    return {
+        benchmark: {task: 2 * batch for task, batch in batches.items()}
+        for benchmark, batches in train_batches.items()
+    }
+
+
 # The first pass is greedy. Later passes sample from the top-k candidates.
 # Each pass stops refining when no swap improves the score. Set the cap to 0 to skip swaps.
 GROUPING_RESTARTS = 4
@@ -63,7 +81,7 @@ METHOD_CONFIG = {
     "oftnull_gradient_probe_fraction": 0.05,
     "oftnull_gradient_probe_log_interval": 25,
     # Calibration only: cap the transient XU tensors retained between forward
-    # and backward. Normal training still uses TRAIN_BATCH_SIZES unchanged.
+    # and backward. This cap does not change the training batch size.
     "oftnull_gradient_probe_micro_batch_size": 6,
     # 0 disables the safety cap. Positive values skip layers whose null-space
     # dimension would make the dense m x m statistic too large.
@@ -90,11 +108,7 @@ METHOD_CONFIG = {
     # 0 selects train_batch * multiplier. The OOM retry path still halves the
     # selected batch until a safe size is found.
     "post_train_covariance_batch_size": 0,
-    # Keep the reference covariance batches independent of CLI batch overrides.
-    "post_train_covariance_batch_size_by_task": {
-        "ucit": dict.fromkeys(TRAIN_BATCH_SIZES["ucit"], 12),
-        "trigap": dict.fromkeys(TRAIN_BATCH_SIZES["trigap"], 16),
-    },
+    "post_train_covariance_batch_size_by_task": _covariance_batches(TRAIN_BATCH_SIZES),
     # 0 = full training dataloader. Set a positive value for a faster subset pass.
     "post_train_covariance_max_batches": 0,
     "peft_target_modules": "ffn",
@@ -105,7 +119,10 @@ METHOD_CONFIG = {
 }
 
 METHOD_CONFIG_BY_BACKBONE = {
-    "llava": {"oft_r": 32},
+    "llava": {
+        "oft_r": 32,
+        "post_train_covariance_batch_size_by_task": _covariance_batches(TRAIN_BATCH_SIZES_BY_BACKBONE["llava"]),
+    },
     "qwen3vl": {"oft_r": 64},
 }
 

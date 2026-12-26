@@ -38,7 +38,7 @@ python run.py infer 0 --backbone llava --benchmark ucit --gpus 0,1,2,3
 
 The optional training argument `--seed` defaults to `42`.
 
-> Our [defaults](config/methods/oftnull.py) assume **4 GPUs with 48 GB each** and automatically adjust gradient accumulation on 1 or 2 GPUs to keep the global batch size at 24 for UCIT and 32 for TriGap. Use `--batch-size` and `--accumulation` to override the per-GPU batch size and accumulation steps.
+> Our [defaults](config/methods/oftnull.py) assume **4 GPUs with 48 GB each** and use global batch sizes of 24 for UCIT and 32 for TriGap (32 and 48 for LLaVA Task 0). The launcher adjusts gradient accumulation automatically on 1 or 2 GPUs, and you can override the defaults with `--batch-size` and `--accumulation`.
 
 ### Shell scripts
 

@@ -9,14 +9,24 @@ import run
 from config.benchmarks import BENCHMARKS
 
 
+batch_cases = pytest.mark.parametrize(
+    "backbone,benchmark,first_batch,later_batch",
+    [
+        ("llava", "ucit", 8, 6),
+        ("llava", "trigap", 12, 8),
+        ("qwen3vl", "ucit", 6, 6),
+        ("qwen3vl", "trigap", 8, 8),
+    ],
+)
+
+
 def value(command, key):
     assert command.count(key) == 1
     return command[command.index(key) + 1]
 
 
-@pytest.mark.parametrize("backbone", ["llava", "qwen3vl"])
-@pytest.mark.parametrize("benchmark", ["ucit", "trigap"])
-def test_training_sequence(tmp_path, monkeypatch, capsys, backbone, benchmark):
+@batch_cases
+def test_training_sequence(tmp_path, monkeypatch, capsys, backbone, benchmark, first_batch, later_batch):
     monkeypatch.setattr(run, "OUTPUT_ROOT", tmp_path / "logs")
     monkeypatch.setattr(run.subprocess, "run", lambda *a, **kw: pytest.fail("Started training"))
     tasks = BENCHMARKS[benchmark]
@@ -32,7 +42,7 @@ def test_training_sequence(tmp_path, monkeypatch, capsys, backbone, benchmark):
         assert value(cmd, "--data_path") == tasks[i]["train_data_path"]
         assert value(cmd, "--task_num") == str(len(tasks))
         assert "--include=localhost:0,1,2,3" in cmd
-        assert value(cmd, "--per_device_train_batch_size") == ("6" if benchmark == "ucit" else "8")
+        assert value(cmd, "--per_device_train_batch_size") == str(first_batch if i == 0 else later_batch)
         assert value(cmd, "--gradient_accumulation_steps") == "1"
         assert value(cmd, "--learning_rate") == ("1e-4" if backbone == "qwen3vl" else "2e-4")
         assert value(cmd, "--num_train_epochs") == "1"
@@ -47,38 +57,40 @@ def test_training_sequence(tmp_path, monkeypatch, capsys, backbone, benchmark):
         assert ("--pretrain_mm_mlp_adapter" in cmd) == (i == 0 and backbone == "llava")
 
 
-@pytest.mark.parametrize("backbone,blocks", [("llava", 32), ("qwen3vl", 64)])
-@pytest.mark.parametrize("benchmark,batch", [("ucit", 6), ("trigap", 8)])
-def test_model_defaults_for_every_task(backbone, blocks, benchmark, batch):
+@batch_cases
+def test_model_defaults_for_every_task(backbone, benchmark, first_batch, later_batch):
     from core.config_loader import ModelArguments, merge_method_config_into
 
+    blocks = 32 if backbone == "llava" else 64
     for i in range(len(BENCHMARKS[benchmark])):
         cfg = ModelArguments(backbone=backbone, benchmark=benchmark, cur_task=i)
         merge_method_config_into(cfg)
         assert (cfg.oft_r, cfg.null_thres) == (blocks, 0.2)
         assert (cfg.oftnull_gradient_probe_fraction, cfg.oftnull_gradient_probe_batches) == (0.05, -1)
-        assert cfg.oftnull_gradient_probe_micro_batch_size == batch
+        assert cfg.oftnull_gradient_probe_micro_batch_size == later_batch
+        assert cfg.post_train_covariance_batch_size_by_task[benchmark][i] == 2 * (first_batch if i == 0 else later_batch)
         assert (cfg.oftnull_gradient_grouping_restarts, cfg.oftnull_gradient_grouping_candidate_topk,
                 cfg.oftnull_gradient_grouping_max_swaps) == (4, 2, 50)
 
 
-@pytest.mark.parametrize("benchmark,global_batch", [("ucit", 24), ("trigap", 32)])
+@batch_cases
 @pytest.mark.parametrize("gpus", ["0", "0,3", "0,1,2,3"])
-def test_reference_batch_with_fewer_gpus(benchmark, global_batch, gpus, capsys):
-    assert run.main(["train", "0", "1", "--backbone", "qwen3vl", "--benchmark", benchmark,
+def test_reference_batch_with_fewer_gpus(backbone, benchmark, first_batch, later_batch, gpus, capsys):
+    assert run.main(["train", "0", "1", "--backbone", backbone, "--benchmark", benchmark,
                      "--gpus", gpus, "--dry-run"]) == 0
-    for line in capsys.readouterr().out.splitlines():
+    commands = capsys.readouterr().out.splitlines()
+    for line, expected in zip(commands, [first_batch, later_batch], strict=True):
         cmd = shlex.split(line)
         batch = int(value(cmd, "--per_device_train_batch_size"))
         steps = int(value(cmd, "--gradient_accumulation_steps"))
-        assert batch * len(gpus.split(",")) * steps == global_batch
+        assert batch * len(gpus.split(",")) * steps == expected * 4
         assert value(cmd, "--seed") == "42"
 
 
 def test_custom_batch_and_accumulation(capsys):
     args = ["train", "0", "--benchmark", "trigap", "--gpus", "0,3", "--batch-size", "4", "--dry-run"]
     assert run.main(args) == 0
-    assert value(shlex.split(capsys.readouterr().out), "--gradient_accumulation_steps") == "4"
+    assert value(shlex.split(capsys.readouterr().out), "--gradient_accumulation_steps") == "6"
     assert run.main([*args, "--accumulation", "3"]) == 0
     cmd = shlex.split(capsys.readouterr().out)
     assert value(cmd, "--per_device_train_batch_size") == "4"
@@ -125,4 +137,4 @@ def test_retry_dispatch(tmp_path, monkeypatch):
     monkeypatch.setattr(run.subprocess, "run", launch)
     assert run.main(["train", "0", "--batch-size", "8", "--gpus", "0,1"]) == 0
     assert [value(c, "--per_device_train_batch_size") for c in calls] == ["8", "4"]
-    assert [value(c, "--gradient_accumulation_steps") for c in calls] == ["1", "2"]
+    assert [value(c, "--gradient_accumulation_steps") for c in calls] == ["2", "4"]

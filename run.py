@@ -261,7 +261,7 @@ def _check_previous_task(task: dict, backbone: str) -> None:
 
 def _train_task(args: argparse.Namespace, task: dict, paths: dict) -> int:
     task_id = task["cur_task"]
-    reference_batch = oftnull.TRAIN_BATCH_SIZES[args.benchmark][task_id]
+    reference_batch = oftnull.TRAIN_BATCH_SIZES_BY_BACKBONE[args.backbone][args.benchmark][task_id]
     batch_size = args.batch_size or reference_batch
     num_gpus = len(args.gpus.split(","))
     accumulation = args.accumulation
@@ -342,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--train-precision", choices=("bf16", "fp16"), default=TRAIN_PRECISION)
     train.add_argument("--batch-size", type=int, help="Override the per-device training batch size")
     train.add_argument("--accumulation", type=int,
-                       help="Micro-batches per update (defaults to matching the paper's global batch when possible)")
+                       help="Micro-batches per update (defaults to matching the task's four-GPU global batch when possible)")
     train.add_argument("--max-train-samples", type=int)
     train.add_argument("--max-steps", type=int)
     mode = train.add_mutually_exclusive_group()
