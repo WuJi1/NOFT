@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Google Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/google-sans.woff2") format("woff2");
+}
+@font-face {
   font-family: "Open Sans";
   font-weight: 300 800;
   font-style: normal;
@@ -18,35 +24,48 @@
 body, h1, h2, address, p, figure { margin: 0; }
 a { color: var(--link); text-decoration: none; text-underline-offset: .18em; }
 a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.symbols { position: absolute; width: 0; height: 0; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .wrap { width: min(92%, 1020px); margin-inline: auto; }
 header, footer {
   text-align: center;
   color: white;
   background: var(--forest);
 }
-header { padding: clamp(34px, 3.5vw, 52px) 4%; }
+header {
+  font-family: "Google Sans", Arial, sans-serif;
+  padding: clamp(34px, 3.5vw, 52px) 4%;
+}
 h1 {
-  font-weight: 400;
-  font-size: clamp(31px, 3.5vw, 42px);
-  letter-spacing: -.022em;
-  line-height: 1.26;
+  font-weight: 600;
+  font-size: clamp(31px, 4.35vw, 48px);
+  line-height: 1.125;
   text-wrap: balance;
 }
 h1 span, address span { white-space: nowrap; }
-address { margin: 18px auto 0; max-width: 1060px; font-style: normal; }
-.authors { font-size: 20px; line-height: 1.65; }
+address {
+  margin: 22px auto 0;
+  max-width: 1060px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-style: normal;
+}
 .authors span + span { margin-left: .32em; }
-.affiliations { margin-top: 10px; font-size: 16px; color: #effaf4; text-wrap: balance; }
-.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 10px; font-size: 14px; color: #dceee4; }
-header a, footer a { color: inherit; }
-sup { font-size: .67em; line-height: 0; margin-inline: 1px; }
+.affiliations { margin-top: 6px; color: #effaf4; text-wrap: balance; }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 6px; color: #dceee4; }
+footer a { color: inherit; }
+footer a:focus-visible { outline-color: currentColor; }
+sup { font-size: .75em; line-height: 0; margin-inline: 1px; }
 nav, footer { display: flex; align-items: center; justify-content: center; }
-nav { gap: clamp(32px, 4vw, 64px); margin: 28px 0; }
+nav { gap: 22px; margin: 28px 0; }
 nav a, .out { display: inline-flex; align-items: center; gap: .55em; }
-nav a { font-weight: 550; padding: 8px 0; font-size: 17px; }
-nav svg { width: 1.34em; height: 1.34em; }
+nav a {
+  padding: 8px 20px;
+  border-radius: 2rem;
+  background: #363636;
+  color: #fff;
+  line-height: 1.5;
+}
+nav a:hover { background: #202020; text-decoration: none; }
 h2 {
   font-weight: 550;
   font-size: 27px;
@@ -58,36 +77,39 @@ h2 {
 #overview .row { padding: 24px 30px 26px; border: 1px solid var(--line); border-radius: 5px; }
 strong { font-weight: 650; }
 figure { margin: 36px auto 44px; }
-figure img { display: block; width: 100%; height: auto; }
+figure img, .result-table img { display: block; width: 100%; height: auto; }
 figcaption { margin: 12px auto 0; font-size: 14px; text-align: center; color: #465451; }
 .out { gap: 4px; margin-left: 8px; }
 .out svg { width: .88em; height: .88em; }
+
+#experiments { max-width: 920px; margin: 0 auto 52px; }
+.result-table { display: block; margin-top: 26px; cursor: zoom-in; }
+.result-table + .result-table { margin-top: 48px; }
+.zoom-hint { display: none; }
 footer { gap: 28px; flex-wrap: wrap; padding: 22px 12px; font-size: 14px; }
 @media (max-width: 760px) {
   .wrap { width: 90%; }
-  h1 { max-width: 590px; margin: auto; font-size: clamp(24px, 6.4vw, 33px); }
+  h1 { max-width: 590px; margin: auto; font-size: clamp(24px, 6.6vw, 34px); line-height: 1.18; }
   .desktop { display: none; }
-  address { margin-top: 17px; }
-  .authors { font-size: 17px; }
-  .affiliations { font-size: 14px; }
+  address { margin-top: 17px; font-size: clamp(16px, 3.4vw, 18px); }
   .affiliations p + p { margin-top: 6px; }
-  .roles { font-size: 13px; }
-  nav { margin: 18px 0; gap: 22px; }
-  nav a { font-size: 15px; }
+  nav { margin: 20px 0; gap: 16px; }
+  nav a { padding: 9px 16px; font-size: 15px; }
   h2 { font-size: 24px; }
   #overview .row { padding: 18px; }
   figure { margin: 24px auto 32px; }
   figcaption { font-size: 13px; }
+  #experiments { margin-bottom: 32px; }
+  .zoom-hint { display: block; text-align: center; font-size: 13px; color: #465451; }
+  .result-table { margin-top: 16px; }
+  .result-table + .result-table { margin-top: 28px; }
   footer { gap: 18px; font-size: 13px; }
 }
 @media (max-width: 490px) {
-  .authors { font-size: clamp(14px, 4.05vw, 17px); }
+  .authors { font-size: clamp(15px, 4.75vw, 18px); }
   .authors span + span { margin-left: 0; }
-  .affiliations { font-size: 13px; line-height: 1.55; }
-  .roles { font-size: 12px; gap: 0 14px; }
-  nav { gap: 0; justify-content: space-evenly; margin: 14px 0; }
-  nav a { font-size: 14px; flex-direction: column; gap: 4px; }
-  nav svg { width: 22px; height: 22px; }
+  .affiliations { font-size: clamp(15px, 4.7vw, 16px); }
+  .roles { font-size: clamp(14px, 3.9vw, 16px); gap: 0 14px; }
   #overview .row { padding: 0; border: 0; }
   #overview { padding-top: 23px; border-top: 1px solid var(--line); }
 }
